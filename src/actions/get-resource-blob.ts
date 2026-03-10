@@ -15,7 +15,7 @@ const getResourceBlob = async (resource: Resource) => {
 
 const blobFromResourceContent = async (content: string, encoding: string, type: string) => {
     if (encoding == 'base64') {
-        return await fetchBlob(`data:${type},base64,${content}`);
+        return await fetchBlob(`data:${type};base64,${content}`);
     } else {
         return new Blob([content], {type});
     }
