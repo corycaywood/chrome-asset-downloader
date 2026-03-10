@@ -7,7 +7,10 @@ export default function mimeTypeFrom(extension: string, type: ResourceName) {
                 return 'image/svg+xml';
             } else if (extension == '') {
                 return 'image/png';
-            } else {
+            } else if (extension == 'jpg') {
+                return 'image/jpeg'
+            }
+            else {
                 return `image/${extension}`;
             }
         case ResourceName.stylesheets:
