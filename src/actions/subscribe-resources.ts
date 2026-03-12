@@ -25,7 +25,7 @@ const parseResources = async (chromeResources: ChromeResource[]) => {
     const groupedResources = groupBy(chromeResources, ({type}) => type);
 
     const resources = {
-        stylesheets: await createStylesheetResource(groupedResources.stylesheet),
+        stylesheets: await createStylesheetResource(groupedResources.stylesheet ?? []),
         scripts: createResource(groupedResources.script || [], ResourceName.scripts),
         images: createResource(groupedResources.image || [], ResourceName.images),
         fonts: createResource(groupedResources.font || [], ResourceName.fonts)
